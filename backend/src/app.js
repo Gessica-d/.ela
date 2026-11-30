@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const pool = require('./config/db');
 const produtosRoutes = require('./routes/produtos.routes');
+const authRoutes = require('./routes/auth.routes');
 const app = express();
 
 app.use(cors());
@@ -23,4 +24,5 @@ app.get('/health/db', async (req, res) => {
   }
 });
 app.use('/produtos', produtosRoutes);
+app.use('/auth', authRoutes);
 module.exports = app;
