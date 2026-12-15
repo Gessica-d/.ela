@@ -1,9 +1,12 @@
 import { Text, View } from 'react-native';
+import { BarraDaSessao } from '../../components/BarraDaSessao';
 
-export default function Tela() {
+export default function Inicio() {
   return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Text>Buscar</Text>
+    <View style={{ flex: 1, padding: 16 }}>
+      <BarraDaSessao />
+      <Text>Tela inicial</Text>
+      <Text>Aqui ficarão os atalhos do ELA.</Text>
     </View>
   );
 }

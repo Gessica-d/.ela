@@ -3,10 +3,13 @@ const cors = require('cors');
 const pool = require('./config/db');
 const produtosRoutes = require('./routes/produtos.routes');
 const authRoutes = require('./routes/auth.routes');
+const perfilRoutes = require('./routes/perfil.routes');
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use('/perfil', perfilRoutes);
+
 
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });

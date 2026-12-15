@@ -1,3 +1,4 @@
+//ficha normalizada
 const SEM_NOME = 'Produto sem nome';
 
 // Converte para numero. Se nao foi informado, devolve null (nunca zero)
