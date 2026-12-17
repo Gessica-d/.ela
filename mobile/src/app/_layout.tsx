@@ -6,7 +6,6 @@ import { AuthProvider, useAuth } from '../contexts/AuthContext';
 function Rotas() {
   const { usuario, carregando } = useAuth();
 
-  // Enquanto confere o token guardado, mostra uma tela de espera
   if (carregando) {
     return (
       <View
@@ -19,12 +18,19 @@ function Rotas() {
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      {/* Telas internas: só com login. Sem login, vai para /login */}
       <Stack.Protected guard={!!usuario} redirectTo="/login">
         <Stack.Screen name="(app)" />
+        <Stack.Screen
+          name="produto/[codigo]"
+          options={{
+            headerShown: true,
+            title: 'Produto',
+            headerTintColor: COR.verde,
+            headerBackTitle: 'Voltar',
+          }}
+        />
       </Stack.Protected>
 
-      {/* Login e cadastro: só sem login. Logado, vai para a tela inicial */}
       <Stack.Protected guard={!usuario} redirectTo="/">
         <Stack.Screen name="(auth)" />
       </Stack.Protected>

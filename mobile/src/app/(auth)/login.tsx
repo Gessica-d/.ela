@@ -64,6 +64,12 @@ export default function Login() {
             textContentType="password"
           />
 
+          <View style={{ alignItems: 'flex-end', marginBottom: 14 }}>
+            <Link href="/esqueci-senha" style={{ color: COR.verde, fontWeight: '600', fontSize: 14 }}>
+              Esqueci minha senha
+            </Link>
+          </View>
+
           <MensagemDeErro texto={erro} />
           <Botao titulo="Entrar" onPress={enviar} carregando={carregando} />
 

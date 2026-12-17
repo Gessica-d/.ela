@@ -5,6 +5,7 @@ const produtosRoutes = require('./routes/produtos.routes');
 const authRoutes = require('./routes/auth.routes');
 const perfilRoutes = require('./routes/perfil.routes');
 const app = express();
+const autenticar = require('./middlewares/autenticar');
 
 app.use(cors());
 app.use(express.json());
@@ -26,6 +27,6 @@ app.get('/health/db', async (req, res) => {
     res.status(500).json({ status: 'erro', mensagem: 'Falha ao conectar ao banco de dados.' });
   }
 });
-app.use('/produtos', produtosRoutes);
+app.use('/produtos', autenticar, produtosRoutes);
 app.use('/auth', authRoutes);
 module.exports = app;
